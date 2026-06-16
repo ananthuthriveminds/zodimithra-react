@@ -10,18 +10,15 @@ export default function EPoojaIncluded({ includes }: EPoojaIncludedProps) {
     if (!includes || includes.length === 0) return null;
 
     return (
-        <div className="">
-            <h3 className="text-text-primary font-semibold tracking-wide  text-md mb-2">{t('epooja.detail.included')}</h3>
-            <div className="bg-white rounded-xl p-5 space-y-4"
-                style={{
-                    boxShadow: '0 4px 20px rgba(107, 79, 59, 0.08), 0 2px 8px rgba(0, 0, 0, 0.02)'
-                }}>
+        <div className="my-6 card-shadow p-4 rounded-3xl">
+            <h3 className="text-lg font-header text-[#0A0A0A] text-center mb-2">{t('epooja.detail.included')}</h3>
+            <div className="bg-white rounded-xl p-5 space-y-4">
                 {includes.map((inc: any, i: number) => (
                     <div key={i} className="flex gap-3 items-center">
-                        <div className=" text-[#683F27]">
-                            <Sparkle size={14} fill="#683F27" className="text-[#683F27]" />
+                        <div className=" text-[#0A0A0A]">
+                            <Sparkle size={14} fill="#0A0A0A" className="text-[#0A0A0A]" />
                         </div>
-                        <span className="text-sm text-text-primary font-medium leading-snug">{inc.title}</span>
+                        <span className="text-sm font-header text-[#0A0A0A]/70 text-center leading-snug">{inc.title}</span>
                     </div>
                 ))}
             </div>

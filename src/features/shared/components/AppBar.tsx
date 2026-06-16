@@ -52,15 +52,6 @@ export default function AppBar({
             className="px-4 fixed font-header top-0 left-0 right-0 w-full bg-white z-50 overflow-hidden pb-4"
             style={{ paddingTop: isNativeApp ? statusBarHeight : 20 }}
         >
-            {/* Right Corner Background Image */}
-            {image && (
-                <img
-                    src={image}
-                    alt=""
-                    className={`absolute pointer-events-none ${imageClassName}`}
-                />
-            )}
-
             <div className="flex justify-between items-center relative z-10">
 
                 {/* Left Side: Back Button & Text Content */}
@@ -87,13 +78,6 @@ export default function AppBar({
                         )}
                     </div>
                 </div>
-
-                {/* Right Side: Action Buttons / Custom Components */}
-                {rightChildren && (
-                    <div className="flex items-center gap-3 ml-4">
-                        {rightChildren}
-                    </div>
-                )}
             </div>
         </header>
     );

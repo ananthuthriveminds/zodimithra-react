@@ -96,7 +96,7 @@ export default function TarotResultPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-primary">
+    <div className="min-h-screen">
       <AppBar
         title={t('tarot.header')}
         subtitle={t('tarot.subtitle')}
@@ -106,7 +106,7 @@ export default function TarotResultPage() {
       />
 
       <main
-        className="text-[#5A4B41] font-sans"
+        className="text-[#5A4B41] font-header"
         style={{
           paddingTop: isNativeApp ? statusBarHeight + 55 : 60,
           paddingBottom: isNativeApp ? statusBarHeight + 20 : 20,
@@ -151,17 +151,17 @@ export default function TarotResultPage() {
           {showName && <div className="mt-6">
             {mode === 'yes_or_no' && yesNoResult && (
               <>
-                <p className="font-heading font-semibold text-[18px] leading-[28px] text-[#2C1911] mb-[12px]">{t('tarot.result.resultTitle')}</p>
-                <div className="flex flex-col gap-[20px]">
-                  <div className="flex gap-[10px] items-start">
-                    <div className="pt-[4px]">
-                      <div className="w-[20px] h-[20px] bg-[#4A7D5B]/15 rounded-full flex items-center justify-center">
+                <p className="font-header font-semibold text-[18px] leading-7 text-[#2C1911] mb-3">{t('tarot.result.resultTitle')}</p>
+                <div className="flex flex-col gap-5">
+                  <div className="flex gap-2.5 items-start">
+                    <div className="pt-1">
+                      <div className="w-5 h-5 bg-[#4A7D5B]/15 rounded-full flex items-center justify-center">
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M10 3L4.5 8.5L2 6" stroke="#4A7D5B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
                     </div>
-                    <p className="text-[13px] leading-[18px] text-[#2C1911] font-sans">
+                    <p className="text-[13px] leading-5 text-[#2C1911] font-header">
                       <Trans
                         i18nKey="tarot.result.meaningDescription"
                         values={{
@@ -181,12 +181,12 @@ export default function TarotResultPage() {
 
             {mode === 'card_of_day' && dailyResult && (
               <>
-                <p className="font-heading font-semibold text-[18px] leading-[28px] text-[#2C1911] mb-[12px]">{t('tarot.result.benefitsTitle')}</p>
-                <div className="flex flex-col gap-[20px]">
+                <p className="font-header font-semibold text-[18px] leading-7 text-[#2C1911] mb-3">{t('tarot.result.benefitsTitle')}</p>
+                <div className="flex flex-col gap-5">
                   {BENEFITS_KEYS.map(({ key, labelKey }) => (
-                    <div key={key} className="flex gap-[10px] items-start">
-                      <div className="pt-[4px]">
-                        <div className="w-[20px] h-[20px] bg-[#4A7D5B]/15 rounded-full flex items-center justify-center">
+                    <div key={key} className="flex gap-2.5 items-start">
+                      <div className="pt-1">
+                        <div className="w-5 h-5 bg-[#4A7D5B]/15 rounded-full flex items-center justify-center">
                           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect width="20" height="20" rx="10" fill="#4A7D5B" fill-opacity="0.15" />
                             <g clip-path="url(#clip0_1_33814)">
@@ -202,9 +202,9 @@ export default function TarotResultPage() {
 
                         </div>
                       </div>
-                      <p className="text-[13px] leading-[18px] text-[#2C1911] font-sans">
+                      <p className="text-[13px] leading-5 text-[#2C1911] font-header">
                         <span className="font-bold">{t(labelKey)}: </span>
-                        <span className="font-[400]">{getLocalizedDailyBenefit(key)}</span>
+                        <span>{getLocalizedDailyBenefit(key)}</span>
                       </p>
                     </div>
                   ))}

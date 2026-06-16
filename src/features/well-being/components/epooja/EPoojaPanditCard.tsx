@@ -25,12 +25,12 @@ export default function EPoojaPanditCard({ pandit }: EPoojaPanditCardProps) {
                 )}
             </div>
             <div className="flex-grow">
-                <h4 className="font-semibold text-[15px] text-[#2B231D] mb-0.5">{t('epooja.detail.pandit.prefix')}{pandit.name}</h4>
-                <p className="text-[#846b5a] text-xs">{pandit?.role ?? t('epooja.detail.pandit.defaultRole')}</p>
+                <h4 className="font-semibold font-header text-[15px] text-[#2B231D] mb-0.5">{t('epooja.detail.pandit.prefix')}{pandit.name}</h4>
+                <p className="text-[#846b5a] font-header text-xs">{pandit?.role ?? t('epooja.detail.pandit.defaultRole')}</p>
             </div>
             {
                 pandit?.is_verified && (
-                    <div className="flex items-center gap-1 px-3 py-1 bg-[#4A7D5B]/10 text-[#4A7D5B] rounded-3xl text-xs font-semibold ">
+                    <div className="font-header flex items-center gap-1 px-3 py-1 bg-[#4A7D5B]/10 text-[#4A7D5B] rounded-3xl text-xs font-semibold ">
                         <CircleCheckBig size={14} />
                         {t('epooja.detail.pandit.verified')}
                     </div>

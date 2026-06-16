@@ -14,12 +14,12 @@ interface DhyanaPlayerProps {
 export default function DhyanaPlayer({ isPlaying, isMuted, progress, onToggle, onMuteToggle, onSeek }: DhyanaPlayerProps) {
     const { t } = useTranslation();
     return (
-        <div className="w-full px-5 pt-10 pb-8 bg-gradient-to-t from-white via-white/95 to-transparent flex flex-col items-center gap-6">
+        <div className="w-full px-5 pt-10 pb-8 flex flex-col items-center gap-6">
             <div className="w-full flex items-center gap-3">
                 <button onClick={onMuteToggle} className="shrink-0">
                     {isMuted
-                        ? <VolumeX size={20} className="text-[#2A0B07]" strokeWidth={1.5} />
-                        : <Volume2 size={20} className="text-[#2A0B07]" strokeWidth={1.5} />
+                        ? <VolumeX size={20} className="text-[#0A0A0A]" strokeWidth={1.5} />
+                        : <Volume2 size={20} className="text-[#0A0A0A]" strokeWidth={1.5} />
                     }
                 </button>
                 <div className="relative flex-1 flex items-center h-4">
@@ -31,30 +31,30 @@ export default function DhyanaPlayer({ isPlaying, isMuted, progress, onToggle, o
                         onChange={(e) => onSeek(Number(e.target.value))}
                         className="w-full appearance-none h-2 rounded-full outline-none cursor-pointer
                             [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 
-                            [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#ECECEC] 
-                            [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-[#D1A45C] [&::-webkit-slider-thumb]:cursor-pointer
+                            [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#ececec] 
+                            [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-[#0A0A0A] [&::-webkit-slider-thumb]:cursor-pointer
                             [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full 
-                            [&::-moz-range-thumb]:bg-[#ECECEC] [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-[#D1A45C] [&::-moz-range-thumb]:cursor-pointer"
+                            [&::-moz-range-thumb]:bg-[#ececec] [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-[#0A0A0A] [&::-moz-range-thumb]:cursor-pointer"
                         style={{
-                            background: `linear-gradient(to right, #2A0B07 ${progress}%, #D1A45C ${progress}%)`
+                            background: `linear-gradient(to right, #D1197E ${progress}%, #0A0A0A ${progress}%)`
                         }}
                     />
                 </div>
-                <span className="text-[12px] font-sans font-medium text-[#2A0B07] shrink-0 w-8 text-right">{progress}%</span>
+                <span className="text-xs font-header font-medium text-[#D1197E] shrink-0 w-8 text-right">{progress}%</span>
             </div>
 
             <div className="flex flex-col items-center gap-2">
                 <button
                     onClick={onToggle}
-                    className="w-20 h-20 rounded-full bg-[#EBB863] flex items-center justify-center shadow-[0_4px_20px_-4px_rgba(221,171,44,0.3)] active:scale-95 transition-all"
+                    className="w-20 h-20 rounded-full bg-white card-shadow flex items-center justify-center"
                 >
                     {isPlaying ? (
-                        <Pause size={32} className="text-[#2A0B07]" fill="#2A0B07" strokeWidth={0} />
+                        <Pause size={32} className="text-[#0A0A0A]" fill="#0A0A0A" strokeWidth={0} />
                     ) : (
-                        <Play size={32} className="text-[#2A0B07] ml-1" fill="#2A0B07" strokeWidth={0} />
+                        <Play size={32} className="text-[#0A0A0A] ml-1" fill="#0A0A0A" strokeWidth={0} />
                     )}
                 </button>
-                <p className="text-[12px] text-[#757575] font-sans font-light text-center">
+                <p className="text-xs text-[#0A0A0A] font-header font-light text-center">
                     {t('dhyana.messages.tapToBegin')}
                 </p>
             </div>

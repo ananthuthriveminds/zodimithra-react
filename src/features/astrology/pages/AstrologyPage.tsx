@@ -102,7 +102,7 @@ export default function AstrologyPage() {
 
     return (
         <div className="flex flex-col pb-8" style={{ paddingTop: isNativeApp ? statusBarHeight + 115 : 160 }}>
-            <div className='w-full fixed top-0 z-50 bg-white' style={{ paddingTop: isNativeApp ? statusBarHeight + 69 : 100 }}>
+            <div className='w-full fixed top-0 z-50 bg-white' style={{ paddingTop: isNativeApp ? statusBarHeight + 69 : 90 }}>
                 <AstrologyHeader />
                 {uniqueLiveSessions?.length > 0 ?
                     <LiveAstrologers sessions={uniqueLiveSessions} isLoading={isLoadingSessions} /> : null
@@ -118,7 +118,7 @@ export default function AstrologyPage() {
 
             <div className={`${uniqueLiveSessions.length > 0 ? 'mt-28' : 'mt-0'}`} >
                 {/* Filters */}
-                <div className="px-5 mb-5 flex items-center gap-3">
+                <div className="px-4 mb-4 flex items-center gap-3">
 
                     <div className="flex flex-1">
                         <div

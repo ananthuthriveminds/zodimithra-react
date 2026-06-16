@@ -28,7 +28,7 @@ export const GlobalLoader: React.FC<GlobalLoaderProps> = ({ fullScreen = true, s
     }
 
     return (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-b from-[#FFF5EA] via-[#FFF5EA] to-[#E3EFFF]">
+        <div className="fixed inset-0 z-9999 flex items-center justify-center bg-linear-to-b from-[#2D126B] to-[#D1197E]">
             <img
                 src={LoaderImage}
                 alt="Loading..."

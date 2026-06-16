@@ -25,7 +25,7 @@ export default function LiveSessionsPage() {
     const upcomingSessions = Array.isArray(allSessionsData?.data?.upcomingsessios) ? allSessionsData.data.upcomingsessios : [];
 
     return (
-        <div className="flex flex-col pb-8 bg-[#f5ece4] min-h-screen" style={{ paddingTop: isNativeApp ? statusBarHeight + 60 : 80 }}>
+        <div className="flex flex-col pb-8 min-h-screen" style={{ paddingTop: isNativeApp ? statusBarHeight + 60 : 80 }}>
             <AppBar
                 title={t('wellBeing.liveSessionsPage.title')}
                 subtitle={t('wellBeing.liveSessionsPage.subtitle')}
@@ -59,8 +59,8 @@ export default function LiveSessionsPage() {
             </div>
 
             {/* Upcoming Sessions */}
-            <div className="px-5 mt-6 mb-4">
-                <p className="text-[19.8px] font-semibold text-[#2A0B07] leading-[22px] font-inter">
+            <div className="px-5 mt-6 mb-2">
+                <p className="text-lg font-semibold text-[#0A0A0A] font-header">
                     {t('wellBeing.liveSessionsPage.upcomingTitle')}
                 </p>
                 {/* <p className="text-xs font-light text-[#2A0B07]/60 mt-1">

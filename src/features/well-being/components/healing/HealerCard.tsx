@@ -22,7 +22,7 @@ export default function HealerCard({ healer }: HealerProps) {
 
     return (
         <div
-            className="bg-[#FFFBF8] rounded-[24px] overflow-hidden border border-[#EBE3DC]/50 shadow-[0_4px_20px_rgba(45,17,13,0.08)] flex flex-col w-full mb-0.5"
+            className="rounded-4xl card-shadow overflow-hidden flex flex-col w-full mb-4"
         >
             {/* Top Cover Section */}
             <div className="h-[180px] w-full relative">
@@ -36,13 +36,13 @@ export default function HealerCard({ healer }: HealerProps) {
 
             {/* Content Section */}
             <div className="p-5 flex flex-col">
-                <div className="flex items-center justify-between mb-1.5">
-                    <h3 className="text-[19px] font-heading font-bold text-text-primary capitalize">
+                <div className="flex items-center justify-between pb-1">
+                    <h3 className="text-lg font-header font-bold text-[#0A0A0A] capitalize">
                         {healer.name}
                     </h3>
                     {/* Rating Badge */}
                     {healer?.rating !== undefined && healer?.rating !== null ? (
-                        <div className="bg-[#1A0C05] rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm shrink-0">
+                        <div className="bg-[#2D126B] rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm shrink-0">
                             <Star size={14} className="fill-[#FFB800] text-[#FFB800]" />
                             <span className="text-[13px] font-bold text-white">{healer.rating}</span>
                         </div>
@@ -51,7 +51,7 @@ export default function HealerCard({ healer }: HealerProps) {
 
                 {
                     healer.services.length > 0 && (
-                        <p className="text-[14px] font-medium text-text-primary/80 mb-4">
+                        <p className="text-sm font-medium text-[#0A0A0A] font-header pb-2">
                             {healer.services.map(s => s.name).join(' · ')}
                         </p>
                     )
@@ -61,11 +61,11 @@ export default function HealerCard({ healer }: HealerProps) {
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                         {healer.languages.map((lang) => (
-                            <span key={lang} className="text-[#1A0C05] text-[13px] font-medium">
+                            <span key={lang} className="text-[#0A0A0A] text-xs font-header font-medium">
                                 {lang}
                             </span>
                         ))}
-                        <span className="text-[#1A0C05] text-[13px] font-medium">
+                        <span className="text-[#0A0A0A] text-xs font-header font-medium">
                             {t('wellBeing.healingPage.healerCard.experience', { years: healer.experience })}
                         </span>
                     </div>
@@ -76,18 +76,15 @@ export default function HealerCard({ healer }: HealerProps) {
                     )}
                 </div>
 
-                {/* Gold Divider */}
-                <div className="h-[1px] w-full bg-text-foreground/40 my-5" />
-
                 {/* Bottom Footer Actions */}
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between pt-4">
                     <div className="flex items-center gap-2 text-text-primary">
                         <User size={18} strokeWidth={1.5} />
-                        <span className="text-[14px] font-medium">{t('wellBeing.healingPage.healerCard.sessions', { count: formatPlays(Number(healer.total_sessions)) })}</span>
+                        <span className="text-sm font-header font-medium">{t('wellBeing.healingPage.healerCard.sessions', { count: formatPlays(Number(healer.total_sessions)) })}</span>
                     </div>
                     <button
                         onClick={handleBook}
-                        className="bg-[#1A0C05] text-white px-7 py-3 rounded-[16px] text-[14px] font-bold shadow-md active:scale-95 transition-all"
+                        className="bg-[#2D126B] text-white px-4 py-2 rounded-2xl text-sm font-header font-bold shadow-md active:scale-95 transition-all"
                     >
                         {t('wellBeing.healingPage.healerCard.bookSession')}
                     </button>

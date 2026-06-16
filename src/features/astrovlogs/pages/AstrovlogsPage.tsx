@@ -174,53 +174,13 @@ export default function AstrovlogsPage() {
   if (isLoading) return <GlobalLoader />;
 
   return (
-    <div className="min-h-screen bg-bg-primary flex flex-col pb-24 font-sans selection:bg-[#C49A4A]/20" style={{ paddingTop: isNativeApp ? statusBarHeight + 65 : 80 }}>
+    <div className="min-h-screen flex flex-col pb-24 font-sans selection:bg-[#C49A4A]/20" style={{ paddingTop: isNativeApp ? statusBarHeight + 65 : 80 }}>
 
       {/* ── Header ── */}
-      {!isSearching ? (
         <AppBar
           title="Astro Vlogs"
           showBackButton
-          rightChildren={
-            <button
-              onClick={() => setIsSearching(true)}
-              className="p-2 rounded-full bg-white/10 text-[#EBB863] hover:bg-white/20 transition-all active:scale-95"
-            >
-              <Search size={22} />
-            </button>
-          }
         />
-      ) : (
-        <header
-          className="px-2 pt-4 pb-2 flex items-center justify-between fixed w-full top-0 z-50 bg-bg-primary"
-          style={{ paddingTop: isNativeApp ? statusBarHeight : 20 }}
-        >
-          <div className="flex items-center w-full gap-2 px-2 animate-in fade-in slide-in-from-top-1 duration-200">
-            <div className="flex-1 flex items-center bg-white rounded-full px-4 py-2 border border-black/5 shadow-sm">
-              <Search size={18} className="text-[#8C6A4F] mr-2" />
-              <input
-                type="text"
-                autoFocus
-                placeholder="Search vlogs..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-transparent border-none outline-none text-[15px] w-full text-[#3D1F0A] placeholder:text-[#8C6A4F]"
-              />
-              {searchQuery && (
-                <button onClick={() => setSearchQuery('')}>
-                  <X size={18} className="text-[#8C6A4F]" />
-                </button>
-              )}
-            </div>
-            <button
-              onClick={closeSearch}
-              className="text-[14px] font-semibold text-[#8C6A4F] pr-2 px-1"
-            >
-              Cancel
-            </button>
-          </div>
-        </header>
-      )}
 
       {/* ── Featured Video (Hero / Main Player) ── */}
       {(!playerOpen && !isSearching) && (
@@ -254,11 +214,11 @@ export default function AstrovlogsPage() {
       {/* ── Episode List Section ── */}
       <section className="mt-2 flex flex-col gap-2">
         <div className="px-4 pb-2 flex items-center justify-between">
-          <h3 className="text-[18px] font-semibold text-[#2C1911] leading-[28px] font-sofia">
+          <h3 className="text-lg font-semibold text-[#0A0A0A] font-header">
             {isSearching ? `Search Results (${filteredVlogs.length})` : 'Latest Episodes'}
           </h3>
           {!isSearching && (
-            <button className="text-[12px] font-normal text-[#683F27] leading-[16px] font-poppins flex items-center gap-1">
+            <button className="text-[12px] font-normal text-[#2D126B] font-header flex items-center gap-1">
               See all →
             </button>
           )}

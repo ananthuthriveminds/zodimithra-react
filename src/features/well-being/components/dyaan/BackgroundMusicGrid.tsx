@@ -22,21 +22,21 @@ export default function BackgroundMusicGrid({ options, selected, onChange }: Bac
 
     return (
         <div className="px-4 mt-8 ">
-            <p className="text-[16px] font-heading font-semibold text-[#2A0B07] mb-3">{t('dhyana.labels.backgroundMusic')}</p>
+            <p className="text-[16px] font-header font-semibold text-[#0A0A0A] mb-3">{t('dhyana.labels.backgroundMusic')}</p>
             <div className="grid grid-cols-3 gap-2">
                 {options.map((opt) => (
                     <div
                         key={opt.id}
                         onClick={() => onChange(opt.id)}
-                        className={`flex flex-col items-center justify-center gap-2 h-[89px] rounded-[12px] transition-all duration-200 cursor-pointer border ${selected === opt.id
-                            ? 'bg-[#EBB863]/20 border-[#DDAB2C] border-[2px]'
-                            : 'bg-white border-transparent shadow-[0_4px_20px_-4px_rgba(54,47,43,0.08)]'
+                        className={`flex flex-col items-center justify-center gap-2 h-22 rounded-2xl transition-all duration-200 cursor-pointer border ${selected === opt.id
+                            ? 'bg-white border-[#DDAB2C] border-2'
+                            : 'bg-white border-transparent card-shadow'
                             }`}
                     >
                         <span className="text-[24px] leading-tight">
                             {getEmoji(opt.name)}
                         </span>
-                        <span className="text-[11px] font-sans font-light leading-tight text-center text-[#2A0B07] px-1">
+                        <span className="text-[11px] font-header font-light leading-tight text-center text-[#0A0A0A] px-1">
                             {opt.name}
                         </span>
                     </div>

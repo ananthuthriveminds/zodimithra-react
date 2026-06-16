@@ -38,7 +38,7 @@ export default function LiveSessionDetailsPage() {
     const { title, description, author, thumbnail, listener_count } = session;
 
     return (
-        <div className="flex flex-col pb-8 bg-[#f5ece4] min-h-screen" style={{ paddingTop: isNativeApp ? statusBarHeight + 60 : 80 }}>
+        <div className="flex flex-col pb-8 min-h-screen" style={{ paddingTop: isNativeApp ? statusBarHeight + 60 : 80 }}>
             <AppBar
                 title={title}
                 subtitle={t('wellBeing.liveSessionsPage.subtitle')}
@@ -72,10 +72,10 @@ export default function LiveSessionDetailsPage() {
                 {description && description.trim().length > 0 &&
                     (
                         <div className="w-full max-w-[407px] flex flex-col items-start gap-2">
-                            <p className="font-heading font-semibold text-[16px] leading-[19px] flex items-center text-black">
+                            <p className="font-header font-semibold text-[16px] flex items-center text-black">
                                 About This Session
                             </p>
-                            <p className="font-sans font-normal text-[12px] leading-[1.5] flex items-center text-black">
+                            <p className="font-header font-normal text-[12px] flex items-center text-[#0A0A0A]/70">
                                 {description}
                             </p>
                         </div>
@@ -86,9 +86,9 @@ export default function LiveSessionDetailsPage() {
 
                 <div className="w-full max-w-[391px] flex flex-row justify-between items-center h-[32px]">
                     {/* Like Button */}
-                    <button className="flex flex-row justify-center items-center gap-[3px] w-[96px] h-[32px] bg-[#FCF9F7] border border-solid border-[0.5px] border-[#DCC6A0] rounded-[63px] cursor-pointer hover:bg-[#FAF6F3] transition-colors">
-                        <ThumbsUp size={16} className="text-[#84644D] stroke-[1.5]" />
-                        <span className="font-['Montserrat'] font-semibold text-[8px] leading-[10px] flex items-center text-[#84644D]">
+                    <button className="flex justify-center items-center w-24 gap-2 h-8 border border-solid border-[#2D126B] rounded-2xl">
+                        <ThumbsUp size={16} className="text-[#2D126B] stroke-[1.5]" />
+                        <span className="font-header text-xs font-medium">
                             Like
                         </span>
                     </button>
@@ -96,13 +96,13 @@ export default function LiveSessionDetailsPage() {
                     {/* Right Button Group */}
                     <div className="flex flex-row items-center gap-[4px] h-[32px]">
                         {/* Share Button */}
-                        <button className="flex flex-row justify-center items-center w-[44px] h-[32px] bg-[#FCF9F7] border border-solid border-[0.5px] border-[#DCC6A0] rounded-[63px] cursor-pointer hover:bg-[#FAF6F3] transition-colors">
-                            <Send size={12} className="text-[#84644D] stroke-[1.5]" />
+                        <button className="flex flex-row justify-center items-center w-11 h-8 border border-solid border-[#2D126B] rounded-2xl">
+                            <Send size={12} className="text-[#2D126B] stroke-[1.5]" />
                         </button>
 
                         {/* Bookmark/Save Button */}
-                        <button className="flex flex-row justify-center items-center w-[44px] h-[32px] bg-[#FCF9F7] border border-solid border-[0.5px] border-[#DCC6A0] rounded-[63px] cursor-pointer hover:bg-[#FAF6F3] transition-colors">
-                            <Bookmark size={16} className="text-[#84644D] stroke-[1.5]" />
+                        <button className="flex flex-row justify-center items-center w-11 h-8 border border-solid border-[#2D126B] rounded-2xl">
+                            <Bookmark size={16} className="text-[#2D126B] stroke-[1.5]" />
                         </button>
                     </div>
                 </div>

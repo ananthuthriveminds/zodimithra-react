@@ -18,33 +18,26 @@ export default function EPoojaDetailBanner({ image, name, ratingAvg, ratingCount
 
 
     return (
-        <div className="relative h-[270px] w-full">
+        <div className="relative h-67 w-full">
             <img
                 src={`${MEDIA_URL}/${image}`}
                 alt={name}
-                className="w-full h-full object-cover"
+                className="w-full h-full rounded-tr-3xl rounded-tl-3xl object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
-
-            <button
-                onClick={() => navigate(-1)}
-                className="absolute top-4 left-4 w-10 h-10 bg-white/10 backdrop-blur rounded-full flex items-center justify-center text-white"
-            >
-                <ArrowLeft size={20} />
-            </button>
+            <div className="absolute inset-0  rounded-tr-3xl rounded-tl-3xl bg-linear-to-t from-black/80 via-black/40 to-black/20" />
 
             <div className="absolute bottom-6 left-5 pr-5">
-                <h1 className="text-lg font-normal tracking-wider font-serif text-white mb-2 leading-tight">
+                <h1 className="text-md font-medium tracking-wider font-header text-white mb-2 leading-tight">
                     {name}
                 </h1>
                 <div className="flex items-center gap-4 text-white/90 text-sm">
                     {ratingAvg > 0 && ratingCount > 0 && (
-                        <div className="flex items-center gap-1.5 font-medium">
-                            <Star size={14} className="fill-[#FFB800] text-[#FFB800]" />
+                        <div className="flex items-center gap-1.5 text-xs font-header">
+                            <Star size={14} className="fill-[#ffffff] text-[#ffffff]" />
                             <span>{Number(ratingAvg).toFixed(1)} ({ratingCount})</span>
                         </div>
                     )}
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-header">
                         <Users size={14} />
                         <span>{t('epooja.detail.bookings', { count: totalBookings })}</span>
                     </div>

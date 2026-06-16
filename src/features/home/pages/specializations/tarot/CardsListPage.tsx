@@ -137,7 +137,7 @@ export default function CardsListPage() {
       <main
         className="text-[#5A4B41] font-sans overflow-x-hidden"
         style={{
-          paddingTop: isNativeApp ? statusBarHeight + 55 : 60,
+          paddingTop: isNativeApp ? statusBarHeight + 55 : 80,
           paddingBottom: isNativeApp ? statusBarHeight + 20 : 20,
         }}
       >

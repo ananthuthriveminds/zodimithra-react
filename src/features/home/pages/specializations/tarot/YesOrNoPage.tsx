@@ -18,7 +18,7 @@ export default function YesOrNoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-primary">
+    <div className="min-h-screen">
       <AppBar
         title={t('tarot.header')}
         subtitle={t('tarot.subtitle')}
@@ -48,7 +48,7 @@ export default function YesOrNoPage() {
           <button
             onClick={handleSubmit}
             disabled={!question.trim()}
-            className="w-full max-w-[406px] h-[52px] bg-[#2A0B07] text-[#ECECEC] font-sans font-bold text-sm rounded-[20px] transition-opacity disabled:opacity-40 flex items-center justify-center"
+            className="w-full max-w-[406px] h-[52px] bg-[#2D126B] text-[#ECECEC] font-sans font-bold text-sm rounded-[20px] transition-opacity disabled:opacity-40 flex items-center justify-center"
           >
             {t('tarot.submit')}
           </button>

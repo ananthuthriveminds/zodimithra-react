@@ -50,47 +50,11 @@ const DyaansPage = () => {
 
 
     return (
-        <div className="min-h-screen bg-bg-primary  pb-10" style={{ paddingTop: isNativeApp ? statusBarHeight + 70 : 100 }}>
-            {/* <header
-                className="px-5 fixed top-0 w-full z-50 bg-[#2A0B07] overflow-hidden rounded-b-[12px] shadow-lg shadow-black/50 pb-4"
-                style={{ paddingTop: isNativeApp ? statusBarHeight : 50 }}
-            >
-
-                <div className="absolute -top-[20px] -right-[35px] pointer-events-none opacity-10">
-                    <img src={WellbeingBg} alt="" className='h-36 w-36' />
-                </div>
-
-                <div className="flex justify-between items-center relative z-10">
-                    <div className="flex items-center gap-1">
-                        <button
-                            onClick={() => navigate(-1)}
-                            className="text-[#D1A45C] p-1 -ml-2 rounded-full hover:bg-white/10 transition-colors"
-                        >
-                            <ChevronLeft size={28} strokeWidth={2} />
-                        </button>
-                        <div className="flex flex-col justify-center">
-                            <p className="text-[20px] tracking-wide font-heading font-semibold text-[#FFC227] m-0 leading-tight">
-                                {t('dhyana.header')}
-                            </p>
-                            <p className="text-xs text-[#EBB863]/50 font-sans mt-0.5">
-                                {t('wellBeing.header.subtitle')}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </header> */}
+        <div className="min-h-screen pb-10" style={{ paddingTop: isNativeApp ? statusBarHeight + 70 : 100 }}>
             <AppBar
                 title={t('dhyana.header')}
                 subtitle={t('wellBeing.header.subtitle')}
                 showBackButton={true}
-                image={WellbeingBg}
-                imageClassName="w-20 h-14 top-[15px] right-[5px] opacity-25"
-            // backTo="/"
-            // rightChildren={
-            //     <button className="bg-white/70 p-2.5 rounded-full shadow-sm flex items-center justify-center">
-            //         <Search size={18} className="text-[#301F17]" />
-            //     </button>
-            // }
             />
 
             <div className="">
@@ -122,8 +86,8 @@ const DyaansPage = () => {
                             />
                         ) : (
                             <div className="px-5 mt-8">
-                                <p className="text-[17px] font-serif font-bold text-[#301F17] mb-3">{t('dhyana.labels.backgroundMusic')}</p>
-                                <p className="text-[14px] text-[#9C8578]">
+                                <p className="text-[16px] font-header font-semibold text-[#0A0A0A] mb-3">{t('dhyana.labels.backgroundMusic')}</p>
+                                <p className="text-xs text-center text-[#0A0A0A] font-header">
                                     {t('dhyana.messages.noBgMusic', { mode: t(`dhyana.modes.${mode}`).toLowerCase() })}
                                 </p>
                             </div>

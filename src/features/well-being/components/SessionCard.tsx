@@ -47,7 +47,7 @@ export default function SessionCard({
     return (
         <div
             onClick={onClick}
-            className="cursor-pointer bg-transparent flex flex-col gap-[13px] mb-6 pt-2"
+            className="cursor-pointer font-header bg-transparent flex flex-col gap-[13px] mb-6 pt-2"
         >
             <div className="relative w-full h-[155px] rounded-[20px] overflow-hidden group bg-[#2A0B07]/20">
                 <img
@@ -59,19 +59,19 @@ export default function SessionCard({
 
                 {/* Live/Status Badge */}
                 {isLive ? (
-                    <div className="absolute top-[10px] left-[10px] bg-[#2A0B07]/50 w-[61px] h-[21px] rounded-[20px] flex items-center justify-center gap-[5px]">
+                    <div className="absolute top-[10px] left-[10px] bg-[#2A0B0780] w-[61px] h-[21px] rounded-[20px] flex items-center justify-center gap-[5px]">
                         <div className="w-2 h-2 rounded-full bg-[#FF383C]" />
                         <span className="text-[#ECECEC] text-[12px] font-semibold leading-[30px] flex items-center">{t('wellBeing.sessionCard.live')}</span>
                     </div>
                 ) : startInBadgeText ? (
-                    <div className="absolute top-[10px] left-[10px] bg-[#2A0B07]/80 px-2 h-[21px] rounded-[2px] flex items-center justify-center">
+                    <div className="absolute top-[10px] left-[10px] bg-[#2A0B0780] px-2 h-[21px] rounded-xl flex items-center justify-center">
                         <span className="text-[#ECECEC] text-[10px] font-bold leading-tight">{startInBadgeText}</span>
                     </div>
                 ) : null}
 
                 {/* Duration Badge */}
                 {durationLabel && (
-                    <div className="absolute bottom-[10px] right-[10px] bg-[#2A0B07]/80 min-w-[37px] h-[15px] px-[5px] rounded-[2px] flex items-center justify-center">
+                    <div className="absolute bottom-[10px] right-[10px] bg-[#2A0B0780] min-w-[37px] h-[15px] px-[5px] rounded-xl flex items-center justify-center">
                         <span className="text-[#ECECEC] text-[10px] font-bold leading-[22px] flex items-center tracking-tight">
                             {durationLabel}
                         </span>
@@ -90,11 +90,11 @@ export default function SessionCard({
 
                 {/* Content */}
                 <div className="flex-1 flex flex-col min-w-0">
-                    <h3 className="text-[13px] text-[#2A0B07] font-semibold line-clamp-1 mb-0.5">
+                    <h3 className="text-[13px] font-header text-[#0A0A0A] font-semibold line-clamp-1 mb-0.5">
                         {title}
                     </h3>
 
-                    <div className="flex items-center text-[10px] text-[#2A0B07] font-medium truncate">
+                    <div className="flex items-center text-[10px] text-[#0A0A0A]/70 font-medium truncate">
                         <span>{author}</span>
                         {authorRole && (
                             <span className="">, {authorRole}</span>

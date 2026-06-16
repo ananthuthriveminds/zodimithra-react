@@ -13,7 +13,7 @@ interface LiveSessionVideoProps {
 }
 
 const Rewind15Icon = () => (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
         <path d="M3 3v5h5" />
         <text x="12" y="15" fontSize="7" fontWeight="900" fill="currentColor" textAnchor="middle" stroke="none">15</text>
@@ -21,7 +21,7 @@ const Rewind15Icon = () => (
 );
 
 const Forward15Icon = () => (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
         <path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
         <path d="M21 3v5h-5" />
         <text x="12" y="15" fontSize="7" fontWeight="900" fill="currentColor" textAnchor="middle" stroke="none">15</text>
@@ -237,9 +237,9 @@ export default function LiveSessionVideo({ image, title, viewerCount, isLive, vi
                             }}
                         >
                             {isPlaying ? (
-                                <Pause size={14} fill="white" stroke="none" className="text-white" />
+                                <Pause size={20} fill="white" stroke="none" className="text-white" />
                             ) : (
-                                <Play size={14} fill="white" stroke="none" className="text-white ml-[2px]" />
+                                <Play size={20} fill="white" stroke="none" className="text-white ml-[2px]" />
                             )}
                         </div>
                     </button>
@@ -276,7 +276,7 @@ export default function LiveSessionVideo({ image, title, viewerCount, isLive, vi
                         <div className="flex flex-col items-start" style={{ gap: '1.93px' }}>
                             {/* Title text */}
                             <p 
-                                className="font-Poppins font-normal text-white truncate"
+                                className="font-header font-normal text-white truncate"
                                 style={{
                                     fontSize: '9.64455px',
                                     lineHeight: '100%',
@@ -287,7 +287,7 @@ export default function LiveSessionVideo({ image, title, viewerCount, isLive, vi
                             </p>
                             {/* Subtitle text */}
                             <p 
-                                className="font-Poppins font-light text-[#BBBBBB]"
+                                className="font-header font-light text-[#BBBBBB]"
                                 style={{
                                     fontSize: '6.75118px',
                                     lineHeight: '10px',
@@ -305,7 +305,7 @@ export default function LiveSessionVideo({ image, title, viewerCount, isLive, vi
                                     style={{ width: '4px', height: '4px' }}
                                 />
                                 <span 
-                                    className="font-Poppins font-light text-white leading-none uppercase tracking-wider"
+                                    className="font-header font-light text-white leading-none uppercase tracking-wider"
                                     style={{ fontSize: '6.75118px' }}
                                 >
                                     Live
@@ -347,7 +347,7 @@ export default function LiveSessionVideo({ image, title, viewerCount, isLive, vi
             >
                 {/* Title */}
                 <h2 
-                    className="font-Poppins font-normal text-[#2A0B07] text-left leading-none"
+                    className="font-header font-normal text-[#0A0A0A] text-left leading-none"
                     style={{
                         fontSize: '16px',
                         lineHeight: '100%',
@@ -361,7 +361,7 @@ export default function LiveSessionVideo({ image, title, viewerCount, isLive, vi
                     {title}
                 </h2>
                 <p 
-                    className="font-Poppins font-light text-[#2A0B07] text-left truncate w-full"
+                    className="font-header font-light text-[#0A0A0A]/70 text-left truncate w-full"
                     style={{
                         fontSize: '11px',
                         lineHeight: '16px',
@@ -427,7 +427,7 @@ export default function LiveSessionVideo({ image, title, viewerCount, isLive, vi
                             }}
                         >
                             <span 
-                                className="font-semibold text-[#2A0B07] font-SofiaSans"
+                                className="font-semibold text-[#0A0A0A] font-header"
                                 style={{
                                     fontSize: '14px',
                                     lineHeight: '17px',
@@ -438,7 +438,7 @@ export default function LiveSessionVideo({ image, title, viewerCount, isLive, vi
                             </span>
                             {authorRole && (
                                 <span 
-                                    className="font-light text-[#2A0B07]/60 font-SofiaSans"
+                                    className="font-light text-[#0A0A0A]/60 font-header"
                                     style={{
                                         fontSize: '12px',
                                         lineHeight: '17px',
@@ -452,11 +452,11 @@ export default function LiveSessionVideo({ image, title, viewerCount, isLive, vi
 
                     {/* Right: Follow Button */}
                     <button 
-                        className="flex flex-row justify-center items-center hover:bg-[#dba853] transition-colors"
+                        className="flex flex-row justify-center items-center transition-colors"
                         style={{
                             width: '94px',
                             height: '30.79px',
-                            background: '#EBB863',
+                            background: '#2D126B',
                             borderRadius: '9.72414px',
                             flex: 'none',
                             order: 1,
@@ -464,7 +464,7 @@ export default function LiveSessionVideo({ image, title, viewerCount, isLive, vi
                         }}
                     >
                         <span 
-                            className="font-semibold text-[#2A0B07] font-SofiaSans"
+                            className="font-semibold text-white font-header"
                             style={{
                                 fontSize: '11.3448px',
                                 lineHeight: '15px',

@@ -64,7 +64,7 @@ export default function AstrologerCard({
         }
     };
     return (
-        <div className="mx-5 mb-4 card-shadow rounded-4xl p-4">
+        <div className="mx-4 mb-4 card-shadow font-header rounded-4xl p-4">
             <div className="flex gap-4">
                 {/* Avatar Wrapper */}
                 <div className="relative w-21.25 shrink-0">
@@ -86,8 +86,8 @@ export default function AstrologerCard({
                 {/* Info */}
                 <div className="flex-1 min-w-0 py-0.5">
                     <div className="flex items-start justify-between">
-                        <h3 className="text-[17px] font-bold text-text-primary leading-tight">{name}</h3>
-                        <div className="flex items-center gap-1 bg-[#100C37] text-text-light px-2.5 py-0.75 rounded-full shrink-0">
+                        <h3 className="text-md font-semibold text-text-primary leading-tight">{name}</h3>
+                        <div className="flex items-center gap-1 bg-[#2D126B] text-text-light px-2.5 py-0.75 rounded-full shrink-0">
                             <Star size={11} fill="white" className="text-text-light" />
                             <span className="text-xs font-semibold">{rating}</span>
                         </div>
@@ -113,7 +113,7 @@ export default function AstrologerCard({
                 <button
                     onClick={handleChatRequest}
                     disabled={isSendingRequest}
-                    className="flex-1 flex items-center justify-center gap-1.5 bg-[#6B1C10]/80 text-text-light rounded-3xl py-2.5 text-xs font-medium hover:bg-[#a19087] transition-colors disabled:opacity-50"
+                    className="flex-1 flex items-center justify-center gap-1.5 bg-[#6B1C10]/80 text-text-light rounded-3xl py-2.5 text-xs font-header font-medium hover:bg-[#a19087] transition-colors disabled:opacity-50"
                 >
                     {isSendingRequest ? (
                         <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -124,11 +124,11 @@ export default function AstrologerCard({
                         </>
                     )}
                 </button>
-                <button className="flex-1 flex items-center justify-center gap-1.5 bg-[#2a0b07] text-text-light rounded-3xl py-2.5 text-xs font-medium hover:bg-[#725a4c] transition-colors">
+                <button className="flex-1 flex items-center justify-center gap-1.5 bg-[#2a0b07] text-text-light rounded-3xl py-2.5 text-xs font-header font-medium hover:bg-[#725a4c] transition-colors">
                     <Phone size={14} />
                     {showPayments ? `₹${callPrice}${t('astrology.card.perMin')}` : t('astrology.card.call', 'Call')}
                 </button>
-                <button className="flex-1 flex items-center justify-center gap-1.5 bg-[#4D3A2C]  text-text-light rounded-3xl py-2.5 text-xs font-medium hover:bg-[#34251d] transition-colors">
+                <button className="flex-1 flex items-center justify-center gap-1.5 bg-[#4D3A2C]  text-text-light rounded-3xl py-2.5 text-xs font-header font-medium hover:bg-[#34251d] transition-colors">
                     <Video size={14} />
                     {showPayments ? `₹${videoPrice}${t('astrology.card.perMin')}` : t('astrology.card.video', 'Video')}
                 </button>

@@ -23,11 +23,11 @@ export default function StickyMiniPlayer({
 
   return (
     <div
-      className="fixed bottom-[74px] left-0 right-0 z-[40] bg-gradient-to-r from-[#3C2116] to-[#5D3822] px-2 py-2 flex items-center gap-2 rounded-t-[16px] shadow-[0_-4px_20px_rgba(0,0,0,0.2)] h-[60px] transition-all transform-gpu cursor-pointer"
+      className="fixed bottom-18 left-0 right-0 z-40 bg-linear-to-b from-[#D1197E] to-[#2D126B] px-2 py-2 flex items-center gap-2 rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.2)] h-15 transition-all transform-gpu cursor-pointer"
       onClick={onOpenPlayer}
     >
       {/* Thumbnail */}
-      <div className="w-10 h-10 rounded-[16px] overflow-hidden flex-shrink-0 bg-black">
+      <div className="w-10 h-10 rounded-3xl overflow-hidden shrink-0 bg-black">
         <img
           src={vlog.thumbnail || '/placeholder-vlog.jpg'}
           className="w-full h-full object-cover"
@@ -47,7 +47,7 @@ export default function StickyMiniPlayer({
       </div>
 
       {/* Controls */}
-      <div className="flex items-center gap-[10px] pr-1">
+      <div className="flex items-center gap-2.5 pr-1">
         <button
           onClick={(e) => { e.stopPropagation(); onSkipPrev(e); }}
           className="w-6 h-6 flex items-center justify-center text-white active:scale-90 transition-transform"
@@ -57,12 +57,12 @@ export default function StickyMiniPlayer({
 
         <button
           onClick={(e) => { e.stopPropagation(); onTogglePlay(e); }}
-          className="w-9 h-9 bg-gradient-to-br from-[#683F27] to-[#C7A88A] rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(155,111,58,0.4)] transition-transform active:scale-90"
+          className="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(155,111,58,0.4)] transition-transform active:scale-90"
         >
           {isPlaying ? (
-            <Pause size={18} className="text-white fill-white" />
+            <Pause size={18} className="text-black fill-black" />
           ) : (
-            <Play size={18} className="text-white fill-white ml-0.5" />
+            <Play size={18} className="text-black fill-white ml-0.5" />
           )}
         </button>
 

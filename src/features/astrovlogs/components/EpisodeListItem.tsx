@@ -23,15 +23,15 @@ export default function EpisodeListItem({
   return (
     <div
       onClick={() => onSelect(vlog)}
-      className={`mx-4 flex h-[126.5px] p-0 rounded-[16px] bg-white border border-[#E0D9D1]/60 cursor-pointer transition-all active:scale-[0.98] overflow-hidden ${isSelected ? 'ring-2 ring-[#C49A4A]' : ''
+      className={`mx-4 flex font-header h-[126.5px] p-0 rounded-3xl bg-white border border-[#E0D9D1]/60 cursor-pointer transition-all active:scale-[0.98] overflow-hidden ${isSelected ? 'ring-2 ring-[#ECE8E3]' : ''
         }`}
     >
       {/* Thumbnail Part */}
-      <div className="relative w-[110px] h-full flex-shrink-0 bg-gray-100">
+      <div className="relative w-27.5 h-full shrink-0 bg-gray-100">
         <img src={thumb} alt={vlog.title} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = fallback; }} />
         
         {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/20" />
+        <div className="absolute inset-0 bg-linear-to-r from-transparent to-black/20" />
 
         <div className={`absolute bottom-2 right-2 w-7 h-7 rounded-full flex items-center justify-center shadow-md transition-transform bg-white/80`}>
           {isPlaying ? (
@@ -43,7 +43,7 @@ export default function EpisodeListItem({
 
         {/* Top left views */}
         {vlog.views_count > 0 && (
-          <div className="absolute top-1.5 left-1.5 bg-black/55 text-white text-[9px] px-[6px] py-[2px] rounded-[14px] flex items-center gap-1 font-poppins">
+          <div className="absolute top-1.5 left-1.5 font-header bg-black/55 text-white text-[9px] px-1.5 py-0.5 rounded-[14px] flex items-center gap-1 font-poppins">
             <Eye size={10} />
             <span>{fmt.views(vlog.views_count)}</span>
           </div>
@@ -54,29 +54,29 @@ export default function EpisodeListItem({
       <div className="flex-1 min-w-0 flex flex-col p-3 relative">
         <div className="flex items-center gap-1.5 mb-1.5">
           {(vlog.categories || []).map((cat: any) => (
-            <span key={cat.id} className="text-[10px] font-semibold text-[#683F27] bg-[#E6DED6] px-2 py-0.5 rounded-[4px] flex items-center uppercase tracking-[0.25px] font-sofia">
+            <span key={cat.id} className="text-[10px] font-semibold text-[#2D126B] bg-[#E6DED6] px-2 py-0.5 rounded-[4px] flex items-center uppercase tracking-[0.25px] font-sofia">
               {cat.name}
             </span>
           ))}
           {vlog.is_live && (
-            <span className="text-[10px] font-semibold text-white bg-[#EF4444] px-2 py-0.5 rounded-[4px] flex items-center uppercase tracking-[0.25px] font-sofia">
+            <span className="text-[10px] font-semibold text-white bg-[#D1197E] px-2 py-0.5 rounded-[4px] flex items-center uppercase tracking-[0.25px] font-sofia">
               LIVE
             </span>
           )}
         </div>
 
-        <h4 className="text-[14px] font-semibold text-[#2C1911] line-clamp-2 leading-[18px] mb-1 font-sofia">
+        <h4 className="text-[14px] font-header font-semibold text-[#2C1911] line-clamp-2 leading-[18px] mb-1 font-sofia">
           {vlog.title}
         </h4>
 
         {vlog.astrologer?.name && (
-          <p className="text-[11px] font-medium text-[#683F27] leading-tight font-poppins">
+          <p className="text-[11px] font-medium text-[#2D126B] leading-tight font-poppins">
             {vlog.astrologer.name}
           </p>
         )}
 
         <div className="flex items-center justify-between absolute bottom-3 left-3 right-3">
-          <div className="flex items-center gap-1 text-[10px] text-[#956D50] font-poppins">
+          <div className="flex items-center gap-1 text-[10px] text-[#2D126B] font-poppins">
             {vlog.publish_date && <span>{fmt.date(vlog.publish_date)}</span>}
             {vlog.duration && (
               <>

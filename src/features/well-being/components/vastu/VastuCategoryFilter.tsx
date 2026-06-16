@@ -9,12 +9,12 @@ interface VastuCategoryFilterProps {
 export default function VastuCategoryFilter({ categories, selectedCategory, onSelectCategory }: VastuCategoryFilterProps) {
     const { t } = useTranslation();
     return (
-        <div className="flex items-center gap-3 mt-4 overflow-x-auto no-scrollbar py-2">
+        <div className="flex items-center gap-3 mt-4 mb-2 overflow-x-auto no-scrollbar py-2">
             <button
                 onClick={() => onSelectCategory('')}
-                className={`flex-shrink-0 px-6 h-[38px] rounded-full text-[14px] font-heading font-medium transition-all flex items-center justify-center border border-solid ${selectedCategory === ''
-                    ? 'bg-[#2A0B07] border-[#2A0B07] text-[#ECECEC]'
-                    : 'bg-white border-[#E1D8D0] text-[#2A0B07]'
+                className={`shrink-0 px-6 h-9 rounded-full text-sm font-header font-medium transition-all flex items-center justify-center border border-solid ${selectedCategory === ''
+                    ? 'bg-[#2D126B] border-[#2D126B] text-white'
+                    : 'bg-white border-[#2D126B] text-[#2D126B]'
                     }`}
             >
                 {t('vastu.filter.all')}
@@ -23,9 +23,9 @@ export default function VastuCategoryFilter({ categories, selectedCategory, onSe
                 <button
                     key={cat.id}
                     onClick={() => onSelectCategory(cat.slug)}
-                    className={`flex-shrink-0 px-6 h-[38px] rounded-full text-[14px] font-heading font-medium transition-all flex items-center justify-center border border-solid ${selectedCategory === cat.slug
-                        ? 'bg-[#2A0B07] border-[#2A0B07] text-[#ECECEC]'
-                        : 'bg-white border-[#E1D8D0] text-[#2A0B07]'
+                    className={`shrink-0 px-6 h-9 rounded-full text-sm font-header font-medium transition-all flex items-center justify-center border border-solid ${selectedCategory === cat.slug
+                        ? 'bg-[#2D126B] border-[#2D126B] text-white'
+                        : 'bg-white border-[#2D126B] text-[#2D126B]'
                         }`}
                 >
                     {t(`vastu.categories.${cat.slug.toLowerCase().replace(/\s+/g, '-')}`, { defaultValue: cat.name })}

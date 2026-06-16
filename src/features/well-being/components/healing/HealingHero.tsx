@@ -1,43 +1,38 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import Kungfu from "@/assets/healing/kungfu.png"
+import BannerImage from "@/assets/healing/healing-banner.jpg";
+import HealingImage from "@/assets/healing/healing.png";
+import { useTranslation } from "react-i18next";
 
-export default function HealingHero() {
-    const { t } = useTranslation();
-    const defaultTags = [
-        t('wellBeing.healingPage.hero.theta'),
-        t('wellBeing.healingPage.hero.pranic'),
-        t('wellBeing.healingPage.hero.reiki')
-    ];
+const HealingHero = () => {
+  const { t } = useTranslation();
 
-    return (
-        <div className="px-2.5 mt-4">
-            <div className="bg-[#325D4F] rounded-2xl p-4 relative overflow-hidden flex flex-col gap-3 min-h-[220px] justify-center relative">
-                <div className='absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center'>
-                    <img src={Kungfu} className='h-24 w-24' alt="" />
-                </div>
-                {/* Yin Yang Logo/Icon Placeholder */}
-                <div className="relative z-10 w-full max-w-[70%]">
-                    <span className="text-[10px] font-normal text-white/80 tracking-widest uppercase mb-1">
-                        {t('wellBeing.healingPage.hero.tag')}
-                    </span>
-                    <h2 className="text-lg font-serif  font-medium text-white leading-relaxed mt-2" dangerouslySetInnerHTML={{ __html: t('wellBeing.healingPage.hero.title') }} />
-                    <p className="text-xs text-white/70 font-medium font-light mt-3 leading-relaxed">
-                        {t('wellBeing.healingPage.hero.description')}
-                    </p>
+  return (
+    <div
+      className="relative flex items-center justify-between rounded-4xl px-5 py-4 min-h-30 bg-cover bg-center"
+      style={{
+        backgroundImage: `url(${BannerImage})`,
+      }}
+    >
+      {/* Content */}
+      <div className="z-10 max-w-[60%]">
+        <h2 className="text-lg font-header text-white font-semibold">
+          Heal yourself
+        </h2>
 
-                    <div className="flex flex-wrap gap-2 mt-4">
-                        {defaultTags.map((tag) => (
-                            <span
-                                key={tag}
-                                className="px-3 py-1.5 rounded-full bg-white/20 text-xs font-medium text-white "
-                            >
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-}
+        <p className="mt-3 text-xs font-header text-white/90 leading-5">
+          {t("wellBeing.healingPage.hero.description")}
+        </p>
+      </div>
+
+      {/* Illustration */}
+      <div className="absolute right-2 -top-6">
+        <img
+          src={HealingImage}
+          alt="Healing"
+          className="w-36 h-36 object-contain md:w-36 md:h-36"
+        />
+      </div>
+    </div>
+  );
+};
+
+export default HealingHero;

@@ -77,7 +77,7 @@ export default function MantraPage() {
             />
 
             <div className={`flex flex-col pb-20 ${isNativeApp ? 'pt-[110px]' : 'pt-[100px]'}`}>
-                {filterLabels.length > 0 && (
+                {/* {filterLabels.length > 0 && (
                     <div className="mb-4">
                         <MultiFilterPills
                             filters={filterLabels}
@@ -85,9 +85,9 @@ export default function MantraPage() {
                             onFilterToggle={handleFilterToggle}
                         />
                     </div>
-                )}
+                )} */}
 
-                <div className="px-2 flex flex-col gap-1">
+                <div className="px-4 flex flex-col gap-1">
                     {/* Regular Mantras */}
                     {regularMantras.length === 0 && popularMantras.length === 0 && (
                         <div className="text-center py-10 text-text-secondary">

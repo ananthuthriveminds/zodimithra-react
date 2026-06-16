@@ -10,12 +10,12 @@ export default function PoojaCategoryFilter({ categories, selectedCategory, onSe
     const { t } = useTranslation();
 
     return (
-        <div className="flex items-center gap-3 mt-2 overflow-x-auto no-scrollbar py-2">
+        <div className="flex items-center gap-3 my-2 overflow-x-auto no-scrollbar py-2">
             <button
                 onClick={() => onSelectCategory('')}
-                className={`flex-shrink-0 px-6 h-[38px] rounded-full text-[14px] font-heading font-medium transition-all flex items-center justify-center border border-solid ${selectedCategory === ''
-                    ? 'bg-[#1A0C05] border-[#1A0C05] text-white'
-                    : 'bg-white border-text-foreground text-[#1A0C05]'
+                className={`shrink-0  font-header px-6 h-9 rounded-full text-sm font-medium transition-all flex items-center justify-center border border-solid ${selectedCategory === ''
+                    ? 'bg-[#2D126B] border-[#2D126B] text-white'
+                    : 'bg-white border-[#2D126B] text-[#2D126B]'
                     }`}
             >
                 {t('epooja.filter.all')}
@@ -24,9 +24,9 @@ export default function PoojaCategoryFilter({ categories, selectedCategory, onSe
                 <button
                     key={cat.id}
                     onClick={() => onSelectCategory(cat.slug)}
-                    className={`flex-shrink-0 px-6 h-[38px] rounded-full text-[14px] font-heading font-medium transition-all flex items-center justify-center border border-solid ${selectedCategory === cat.slug
-                        ? 'bg-[#1A0C05] border-[#1A0C05] text-white'
-                        : 'bg-white border-text-foreground text-[#1A0C05]'
+                    className={`shrink-0  font-header px-6 h-9 rounded-full text-sm font-medium transition-all flex items-center justify-center border border-solid ${selectedCategory === cat.slug
+                        ? 'bg-[#2D126B] border-[#2D126B] text-white'
+                        : 'bg-white border-[#2D126B] text-[#2D126B]'
                         }`}
                 >
                     {t(`epooja.categories.${cat.slug.toLowerCase().replace(/\s+/g, '-')}`, { defaultValue: cat.name })}
