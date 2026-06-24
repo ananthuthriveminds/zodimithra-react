@@ -85,6 +85,7 @@ import NumerologyCalculatorPage from './features/tools/pages/NumerologyCalculato
 import PremiumPage from './features/premium/pages/PremiumPage';
 import CardsListPage from './features/home/pages/specializations/tarot/CardsListPage';
 import { GlobalLoader } from './components/common/GlobalLoader';
+import AstrologerProfile from './features/astrology/pages/AstrologerProfile';
 
 export const router = createBrowserRouter([
   {
@@ -164,6 +165,10 @@ export const router = createBrowserRouter([
           {
             path: 'astrology',
             element: <AstrologyPage />,
+          },
+          {
+            path: 'astrologer',
+            element: <AstrologerProfile />,
           },
           {
             path: 'tools',

@@ -103,16 +103,10 @@ export default function PremiumPage() {
   ];
 
   return (
-    <div
-      className="min-h-screen flex flex-col"
-      style={{
-        background: 'linear-gradient(180deg, #ffeede 0%, #fff8e2 50%, #deebff 100%)',
-        paddingTop: isNativeApp ? statusBarHeight + 70 : 90,
-      }}
-    >
+    <div className="min-h-screen flex flex-col pt-15">
       {/* Scrollable content */}
-      <div className="flex-1 overflow-y-auto pb-32 pt-6 relative bg-gradient-to-b from-[#ffeedd] via-[#e0ecfd] to-[#e0ecfd]">
-        <div className='w-full fixed top-0 z-50 bg-[#ffeedd]' style={{ paddingTop: isNativeApp ? statusBarHeight : 20 }}>
+      <div className="flex-1 overflow-y-auto pb-32 pt-6 relative">
+        <div className='w-full fixed top-0 z-50 bg-white' style={{ paddingTop: isNativeApp ? statusBarHeight : 20 }}>
           <button
             onClick={() => navigate(-1)}
             className="pl-4 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-black/5 transition-colors"
@@ -122,22 +116,12 @@ export default function PremiumPage() {
             </svg>
           </button>
           {/* Top bar */}
-          <div className="flex items-center justify-between px-5 pt-4 pb-3">
-            <div className="flex items-center gap-[226px]">
-              <span className="font-sans font-medium text-[11px] tracking-[0.66px] text-[#6b6157]">
+              <span className="pl-6 font-header font-medium text-sm text-[#6b6157]">
                 {t('premium.topBar.brand')}
               </span>
-              <span
-                className="font-serif italic text-[13px] tracking-[0.66px]"
-                style={{ color: '#8a6315' }}
-              >
-                ✦ {t('premium.topBar.title')}
-              </span>
-            </div>
-          </div>
         </div>
 
-        <div className="px-5 space-y-3">
+        <div className="px-5">
           {/* Hero */}
           <PremiumHeroCard
             onUpgrade={handleUpgrade}
@@ -215,10 +199,10 @@ export default function PremiumPage() {
       </div>
 
       {/* Sticky bottom CTA */}
-      <div className="fixed bottom-18 left-0 right-0 px-5 pb-8 pt-4 flex flex-col gap-0 bg-[#e0ecfd]" >
+      <div className="fixed bottom-16 left-0 right-0 p-4 flex flex-col gap-0 bg-white" >
         <button
           onClick={handleUpgrade}
-          className="w-full py-[14px] rounded-xl font-sans font-medium text-[13px] tracking-[1.04px] uppercase text-[#1a1510] active:scale-[0.98] transition-transform"
+          className="w-full py-3.5 rounded-xl font-sans font-medium text-[13px] tracking-[1.04px] uppercase text-[#1a1510] active:scale-[0.98] transition-transform"
           style={{
             background: 'linear-gradient(137deg, #c49a2a 0%, #f0d080 50%, #c49a2a 100%)',
           }}
@@ -227,7 +211,7 @@ export default function PremiumPage() {
         </button>
         <button
           onClick={() => navigate(-1)}
-          className="w-full py-3 text-center font-sans font-normal text-[12px] tracking-[0.3px] text-[#6b6157]"
+          className="w-full pt-3 text-center font-sans font-normal text-[12px] tracking-[0.3px] text-[#6b6157]"
         // style={{ borderBottom: '0.8px solid #6b6157' }}
         >
           {t('premium.cta.basic')}

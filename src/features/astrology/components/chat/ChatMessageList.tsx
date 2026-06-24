@@ -60,7 +60,7 @@ export default function ChatMessageList({ conversationId }: ChatMessageListProps
 
     if (isLoading) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[400px]">
+            <div className="flex flex-col items-center justify-center min-h-100">
                 <GlobalLoader fullScreen={false} />
             </div>
         );
@@ -80,16 +80,16 @@ export default function ChatMessageList({ conversationId }: ChatMessageListProps
                         <div key={msg.id} className="flex flex-col">
                             <div className={`flex ${isSender ? 'justify-end' : 'justify-start'}`}>
                                 <div
-                                    className={`p-[18px] rounded-[16px] max-w-[85%] ${isSender
-                                        ? 'bg-[#F9F4F0] text-[#5c4b3e] shadow-[0_2px_10px_rgba(187,138,105,0.06)] ml-auto'
-                                        : 'bg-white text-text-primary shadow-[0_2px_10px_rgba(187,138,105,0.04)]'
+                                    className={`px-4 py-3 rounded-t-md bg-white max-w-[85%] ${isSender
+                                        ? 'rounded-bl-md'
+                                        : 'rounded-br-md'
                                         }`}
                                 >
-                                    <p className="text-[14px] leading-[1.6] font-body">{msg.message}</p>
+                                    <p className="leading-5 font-header text-sm text-[#0A0A0A]">{msg.message}</p>
                                 </div>
                             </div>
-                            <div className={`mt-[6px] ${isSender ? 'text-right' : 'text-left'}`}>
-                                <span className="text-[11px] text-text-secondary font-light tracking-wide">{time}</span>
+                            <div className={`mt-1.5 ${isSender ? 'text-right' : 'text-left'}`}>
+                                <span className="text-xs font-header text-white font-light tracking-wide">{time}</span>
                             </div>
                         </div>
                     );
@@ -102,25 +102,29 @@ export default function ChatMessageList({ conversationId }: ChatMessageListProps
             </div>
 
             {/* Input container pinned to bottom */}
-            <div className="fixed bottom-15 left-0 right-0 bg-gradient-to-t from-[#F5ECE4] via-[#F5ECE4] to-transparent pt-8 pb-10 px-5 z-20">
+            <div className="fixed bottom-18 left-0 right-0 mx-4">
                 <form
                     onSubmit={handleSend}
-                    className="bg-[#fcf9f7] border border-[#e8ded3] rounded-full flex items-center px-5 py-[12px] shadow-[0_4px_20px_rgba(187,138,105,0.08)]"
+                    className="bg-white w-full flex justify-between items-center px-4 py-2 rounded-4xl max-h-20"
                 >
+                    <div className='w-[90%]'>
                     <input
                         type="text"
                         value={messageText}
                         onChange={(e) => setMessageText(e.target.value)}
                         placeholder="Type a message..."
-                        className="flex-1 bg-transparent border-none outline-none text-[15px] font-medium text-text-primary placeholder-[#A29489]/60 px-2"
+                        className="placeholder-[#0A0A0A]/30 placeholder:text-sm font-medium text-[#0A0A0A] text-sm outline-none"
                     />
+                    </div>
+                    <div className='w-[10%]'>
                     <button
                         type="submit"
                         disabled={!messageText.trim()}
-                        className="w-10 h-10 bg-accent-primary rounded-full flex items-center justify-center text-white ml-2 disabled:opacity-30 disabled:bg-gray-400 transition-all active:scale-95 shadow-sm"
+                        className="flex justify-center items-center w-10 h-10 bg-[#2D126B] rounded-full  disabled:bg-[#ABA0C4]"
                     >
-                        <Send size={18} fill="currentColor" />
+                        <Send size={18} color='white' />
                     </button>
+                    </div>
                 </form>
             </div>
         </div>

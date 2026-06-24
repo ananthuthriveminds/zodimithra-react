@@ -7,6 +7,9 @@ import { useNativeApp } from '@/context/NativeAppContext';
 import AppBar from '@/features/shared/components/AppBar';
 import loveCalcBg from '@/assets/love-calculator/lovecalculatorback.png';
 import infinityIcon from '@/assets/tools/connection.png';
+import BannerImage from "@/assets/tools/bg-banner.jpg";
+import RightImage from "@/assets/tools/vivah-muhurth.png";
+import Banner from '@/features/well-being/components/Banner';
 
 export default function MuhurthFinderPage() {
     useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -73,6 +76,11 @@ export default function MuhurthFinderPage() {
 
             <div className="px-4 font-body flex flex-col gap-4 relative">
 
+                <Banner
+                    title={t('muhurth.title')}
+                    bgImage={BannerImage}
+                    rightImage={RightImage}
+                />
                 {errorMsg && (
                     <div className="bg-red-50 text-red-500 text-sm p-3 rounded-xl border border-red-200 relative z-30">
                         {errorMsg}

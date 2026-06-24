@@ -68,17 +68,17 @@ export default function PartnerInputCard({ title, data, onChange, errors = {} }:
     };
 
     return (
-        <div className="bg-white rounded-[20px] p-5 z-10 relative">
-            <h2 className="text-[15px] font-serif text-text-primary mb-4">{title}</h2>
+        <div className="bg-white rounded-3xl p-4 card-shadow">
+            <h2 className="text-lg font-body text-[#2D126B] pb-4">{title}</h2>
 
             <div className="space-y-4">
                 <div className="flex flex-col gap-1.5">
-                    <label className="text-[13px] text-text-secondary font-medium">{t('tools.kundliMatch.fullName')} <span className="text-red-400">*</span></label>
+                    <label className="text-[12px] text-[#0A0A0A] font-medium">{t('tools.kundliMatch.fullName')} <span className="text-red-400">*</span></label>
                     <input
                         type="text"
                         style={{ textTransform: "capitalize" }}
                         placeholder={t('tools.kundliMatch.namePlaceholder')}
-                        className={`w-full h-[48px] px-4 rounded-xl border bg-[#FDFBF7] outline-none text-[15px] focus:border-[#D4AF37] ${errors.name ? 'border-red-400' : 'border-[#efe5d5]'}`}
+                        className="w-full h-10 px-4 rounded-xl bg-[#ececec]/50 outline-none text-[15px] focus:border-[#ececec] border border-[#ececec]"
                         value={data.name}
                         onChange={(e) => onChange({ ...data, name: e.target.value })}
                     />
@@ -86,26 +86,32 @@ export default function PartnerInputCard({ title, data, onChange, errors = {} }:
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                    <label className="text-[13px] text-text-secondary font-medium">{t('tools.kundliMatch.gender')} <span className="text-red-400">*</span></label>
+                    <label className="text-[12px] text-[#0A0A0A] font-medium">{t('tools.kundliMatch.gender')} <span className="text-red-400">*</span></label>
                     <div className={`flex gap-3 rounded-xl ${errors.gender ? 'ring-1 ring-red-400' : ''}`}>
                         <div
                             onClick={() => onChange({ ...data, gender: 'male' })}
-                            className={`flex-1 h-[48px] flex items-center justify-center rounded-xl text-[14px] font-medium transition-all cursor-pointer ${data.gender === 'male' ? 'bg-[#2A0B07] text-white shadow-sm' : 'bg-[#F5F2F0]/50 border border-[#E7E0DA] text-[#757575]'}`}
+                            className={`px-8 py-2 flex items-center justify-center rounded-xl text-[14px] font-medium transition-all ${data.gender === 'male'
+                                ? 'bg-[#2D126B] text-white'
+                                : 'bg-white border border-[#2D126B] text-[#2D126B]'
+                                }`}
                         >{t('tools.kundliMatch.male')}</div>
                         <div
                             onClick={() => onChange({ ...data, gender: 'female' })}
-                            className={`flex-1 h-[48px] flex items-center justify-center rounded-xl text-[14px] font-medium transition-all cursor-pointer ${data.gender === 'female' ? 'bg-[#2A0B07] text-white shadow-sm' : 'bg-[#F5F2F0]/50 border border-[#E7E0DA] text-[#757575]'}`}
+                             className={`px-6 py-2 flex items-center justify-center rounded-xl text-[14px] font-medium transition-all ${data.gender === 'female'
+                                ? 'bg-[#2D126B] text-white'
+                                : 'bg-white border border-[#2D126B] text-[#2D126B]'
+                                }`}
                         >{t('tools.kundliMatch.female')}</div>
                     </div>
                     {errors.gender && <p className="text-[12px] text-red-500 mt-0.5">{errors.gender}</p>}
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                    <label className="text-[13px] text-text-secondary font-medium">{t('tools.kundliMatch.dateOfBirth')} <span className="text-red-400">*</span></label>
+                    <label className="text-[12px] text-[#0A0A0A] font-medium">{t('tools.kundliMatch.dateOfBirth')} <span className="text-red-400">*</span></label>
                     <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
                         <PopoverTrigger asChild>
                             <div className="relative cursor-pointer">
-                                <span className="absolute left-4 top-[32%] -transform-y-1/2 text-[#D4AF37]">
+                                <span className="absolute left-4 top-[32%] -transform-y-1/2 text-[#2D126B]">
                                     <CalendarIcon size={18} />
                                 </span>
                                 <input
@@ -113,7 +119,7 @@ export default function PartnerInputCard({ title, data, onChange, errors = {} }:
                                     placeholder={t('tools.kundliMatch.selectDate')}
                                     value={data.date ? formatForUI(data.date) : ""}
                                     readOnly
-                                    className={`w-full h-[48px] pl-11 pr-4 rounded-xl border bg-[#FDFBF7] outline-none text-[15px] focus:border-[#D4AF37] cursor-pointer ${errors.date ? 'border-red-400' : 'border-[#efe5d5]'}`}
+                                    className={`w-full h-10 pl-11 pr-4 rounded-xl border bg-[#ececec]/50 outline-none text-[15px] focus:border-[#ececec] cursor-pointer ${errors.date ? 'border-red-400' : 'border-[#ececec]'}`}
                                     onClick={() => setCalendarOpen(true)}
                                 />
                             </div>
@@ -141,7 +147,7 @@ export default function PartnerInputCard({ title, data, onChange, errors = {} }:
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                    <label className="text-[13px] text-text-secondary font-medium">{t('tools.kundliMatch.timeOfBirth')} <span className="text-red-400">*</span></label>
+                    <label className="text-[12px] text-[#0A0A0A] font-medium">{t('tools.kundliMatch.timeOfBirth')} <span className="text-red-400">*</span></label>
                     <TimeInputField
                         value={data.time ? (() => {
                             const [h, m] = data.time.split(':');
@@ -163,16 +169,16 @@ export default function PartnerInputCard({ title, data, onChange, errors = {} }:
                 </div>
 
                 <div className="flex flex-col gap-1.5 relative">
-                    <label className="text-[13px] text-text-secondary font-medium">{t('tools.kundliMatch.placeOfBirth')} <span className="text-red-400">*</span></label>
+                    <label className="text-[12px] text-[#0A0A0A] font-medium">{t('tools.kundliMatch.placeOfBirth')} <span className="text-red-400">*</span></label>
                     <div className="relative">
-                        <span className="absolute left-4 top-[32%] -transform-y-1/2 text-[#D4AF37]">
+                        <span className="absolute left-4 top-[32%] -transform-y-1/2 text-[#2D126B]">
                             <MapPin size={18} />
                         </span>
                         <input
                             type="text"
                             style={{ textTransform: "capitalize" }}
                             placeholder={t('tools.kundliMatch.searchLocation')}
-                            className={`w-full h-[48px] pl-11 pr-4 rounded-xl border bg-[#FDFBF7] outline-none text-[15px] focus:border-[#D4AF37] ${errors.location ? 'border-red-400' : 'border-[#efe5d5]'}`}
+                            className={`w-full h-10 pl-11 pr-4 rounded-xl border bg-[#ececec]/50 outline-none text-[15px] focus:border-[#ececec] ${errors.location ? 'border-red-400' : 'border-[#ececec]'}`}
                             value={data.locationDisplay}
                             onChange={(e) => handleLocationChange(e.target.value)}
                             onFocus={() => setShowSuggestions(true)}
@@ -182,11 +188,11 @@ export default function PartnerInputCard({ title, data, onChange, errors = {} }:
                     {errors.location && <p className="text-[12px] text-red-500 mt-0.5">{errors.location}</p>}
 
                     {showSuggestions && suggestions.length > 0 && (
-                        <div className="absolute top-[75px] left-0 w-full bg-white border border-[#EFE5D5] rounded-xl shadow-lg z-50 overflow-hidden max-h-[200px] overflow-y-auto">
+                        <div className="absolute top-18.75 left-0 w-full bg-white border border-[#EFE5D5] rounded-xl shadow-lg z-50 overflow-hidden max-h-32 overflow-y-auto">
                             {suggestions.map((s, i) => (
                                 <div
                                     key={i}
-                                    className="px-4 py-3 hover:bg-[#FDFBF7] cursor-pointer text-[14px] text-text-primary border-b border-[#EFE5D5] last:border-0"
+                                    className="px-4 py-3 hover:bg-[#FDFBF7] cursor-pointer text-sm text-text-primary border-b border-[#EFE5D5] last:border-0"
                                     onClick={() => {
                                         onChange({
                                             ...data,

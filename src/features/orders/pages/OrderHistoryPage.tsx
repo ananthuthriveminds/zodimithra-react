@@ -59,77 +59,17 @@ export default function OrderHistoryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-primary pb-10" style={{ paddingTop: isNativeApp ? statusBarHeight + 55 : 70 }}>
-
-      {/* Header — swaps between AppBar and search input */}
-      {/* <div className="w-full fixed  top-0 bg-bg-primary z-50 pt-4 pb-3 px-4 " style={{ paddingTop: isNativeApp ? statusBarHeight : 20 }}>
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => navigate(-1)}
-            className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-black/5 transition-colors"
-          >
-            <ChevronLeft size={30} className="text-[#BDB09F]" />
-          </button>
-          <h1 className="font-sans font-semibold text-[16px] text-[#4d3a2c]">Order History</h1>
-        </div>
-      </div> */}
-
-
-      {!isSearching ? (
+    <div className="min-h-screen pb-10" style={{ paddingTop: isNativeApp ? statusBarHeight + 55 : 70 }}>
         <AppBar
           title={t('orders.title')}
           subtitle={t('orders.subtitle')}
           showBackButton={true}
-          image={CalendarBg}
-          imageClassName="w-20 h-14 top-[15px] right-[5px] opacity-25"
-          rightChildren={
-            <button
-              onClick={() => setIsSearching(true)}
-              className="p-2 rounded-full bg-white/10 text-[#EBB863] hover:bg-white/20 transition-all active:scale-95"
-            >
-              <Search size={22} />
-            </button>
-          }
         />
-      ) : (
-        <header
-          className="px-2 pt-4 pb-2 flex items-center justify-between fixed bg-bg-primary top-0 z-50 w-full border-b border-white/10"
-          style={{ paddingTop: isNativeApp ? statusBarHeight : 20 }}
-        >
-          <div className="flex-1 px-4 flex items-center gap-3 animate-in fade-in slide-in-from-right-2">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#2A0B07]/60" size={18} />
-              <input
-                autoFocus
-                type="text"
-                placeholder={t('orders.searchPlaceholder')}
-                className="w-full bg-white border-none rounded-full py-2.5 pl-10 pr-4 text-sm text-[#2A0B07] placeholder:text-[#2A0B07]/50 focus:ring-1 focus:ring-[#2A0B07]/40 outline-none"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#2A0B07]/60"
-                >
-                  <X size={16} />
-                </button>
-              )}
-            </div>
-            <button
-              onClick={handleCancelSearch}
-              className="text-sm font-semibold text-[#2A0B07] shrink-0"
-            >
-              {t('orders.cancel')}
-            </button>
-          </div>
-        </header>
-      )}
 
       <div className="px-4 space-y-3">
         {isLoading && (
           <div className="flex items-center justify-center py-16">
-            <div className="w-6 h-6 border-2 border-[#8a6315] border-t-transparent rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-[#2D126B] border-t-transparent rounded-full animate-spin" />
           </div>
         )}
 

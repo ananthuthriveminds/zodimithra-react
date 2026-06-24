@@ -22,7 +22,7 @@ export default function WellbeingComingSoon({ label, title, description }: Wellb
         >
           <Heart size={16} className="text-[#6b6157]" />
         </div>
-        <p className="font-serif text-[16px] leading-6 text-[#1a1714] mb-1">{title}</p>
+        <p className="font-sans text-[16px] leading-6 text-[#1a1714] mb-1">{title}</p>
         <p className="font-sans font-normal text-[11px] leading-[17.88px] text-[#6b6157]">
           {description}
         </p>

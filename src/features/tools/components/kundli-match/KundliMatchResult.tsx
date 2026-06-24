@@ -127,13 +127,13 @@ export default function KundliMatchResult({ reportData, onBack }: KundliMatchRes
 
                 {/* Circular Progress Gauge */}
                 <div className="flex flex-col items-center gap-5">
-                    <div className="relative w-[140px] h-[140px] flex items-center justify-center rounded-full">
+                    <div className="relative w-35 h-35 flex items-center justify-center rounded-full">
                         <svg className="absolute w-full h-full transform -rotate-90">
-                            <circle cx="70" cy="70" r="62" fill="transparent" stroke="#EAE0D5" strokeWidth="9" />
+                            <circle cx="70" cy="70" r="62" fill="transparent" stroke="#ECECEC" strokeWidth="9" />
                             <circle
                                 cx="70" cy="70" r="62"
                                 fill="transparent"
-                                stroke="#D4AF37"
+                                stroke="#2D126B"
                                 strokeWidth="9"
                                 strokeDasharray={circumference}
                                 strokeDashoffset={dashOffset}
@@ -142,15 +142,15 @@ export default function KundliMatchResult({ reportData, onBack }: KundliMatchRes
                             />
                         </svg>
                         <div className="flex flex-col items-center z-10 pt-1">
-                            <span className="text-[32px] font-serif text-text-primary leading-none">
-                                {compatibilityScore}<span className="text-[18px]">/{maxScore}</span>
+                            <span className="text-lg text-[#2D126B] leading-none">
+                                {compatibilityScore}<span className="text-lg">/{maxScore}</span>
                             </span>
-                            <span className="text-[12px] text-text-secondary mt-1">{t('tools.kundliMatch.gunaMilan')}</span>
+                            <span className="text-xs font-header text-[#0A0A0A]/70 pt-1">{t('tools.kundliMatch.gunaMilan')}</span>
                         </div>
                     </div>
 
                     {recommendationText && (
-                        <span className="text-[15px] text-[#D4AF37] capitalize">
+                        <span className="text-sm font-header text-[#2D126B] capitalize">
                             {recommendationKey ? t(recommendationKey) : recommendationText} ✨
                         </span>
                     )}
@@ -159,7 +159,7 @@ export default function KundliMatchResult({ reportData, onBack }: KundliMatchRes
                 {/* Guna Milan Breakdown */}
                 {gunaKootas.length > 0 && (
                     <div className="w-full">
-                        <h3 className="text-md font-light font-serif text-text-primary mb-4">{t('tools.kundliMatch.breakdownTitle')}</h3>
+                        <h3 className="text-md font-header text-[#2D126B] pb-4">{t('tools.kundliMatch.breakdownTitle')}</h3>
                         <div className="flex flex-col gap-3.5">
                             {gunaKootas.map((koot: any) => {
                                 const fillPct = koot.maximum_points > 0 ? (koot.points / koot.maximum_points) * 100 : 0;
@@ -167,22 +167,22 @@ export default function KundliMatchResult({ reportData, onBack }: KundliMatchRes
                                 const localizedDescription = localizeKootaDescription(t, koot.description);
                                 return (
                                     <div key={koot.id} className="bg-white rounded-[14px] p-4 shadow-sm">
-                                        <div className="flex justify-between items-start mb-1">
-                                            <span className="text-[14px] font-serif text-text-primary">
+                                        <div className="flex justify-between items-start pb-2">
+                                            <span className="text-sm font-header text-[#0A0A0A]">
                                                 {localizedTitleKey ? t(localizedTitleKey) : koot.name}
                                             </span>
-                                            <span className="text-[15px] font-semibold text-[#D4AF37]">
+                                            <span className="text-sm font-header font-semibold text-[#2D126B]">
                                                 {koot.points}/{koot.maximum_points}
                                             </span>
                                         </div>
                                         {localizedDescription && (
-                                            <p className="text-[13.5px] text-text-secondary mb-3">
+                                            <p className="text-xs text-[#0A0A0A]/70 font-header pb-2">
                                                 {localizedDescription}
                                             </p>
                                         )}
-                                        <div className="w-full h-1.5 bg-[#F0E5D5] rounded-full">
+                                        <div className="w-full h-1.5 bg-[#ececec] rounded-full">
                                             <div
-                                                className="h-full bg-[#D4AF37] rounded-full transition-all duration-700"
+                                                className="h-full bg-[#2D126B] rounded-full transition-all duration-700"
                                                 style={{ width: `${fillPct}%` }}
                                             />
                                         </div>

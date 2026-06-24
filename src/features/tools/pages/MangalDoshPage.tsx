@@ -7,6 +7,9 @@ import { useNavigate } from "react-router-dom";
 import type { MangalDoshFormData } from "../components/mangal-dosh/MangalDoshForm";
 import MangalDoshForm from "../components/mangal-dosh/MangalDoshForm";
 import MangalDoshResult from "../components/mangal-dosh/MangalDoshResult";
+import BannerImage from "@/assets/tools/bg-banner.jpg";
+import RightImage from "@/assets/tools/mangal-dosh.png";
+import Banner from "@/features/well-being/components/Banner";
 
 function getBrowserTimezone(): string {
   const offsetMin = new Date().getTimezoneOffset();
@@ -59,11 +62,21 @@ const MangalDoshPage = () => {
       {resultData ? (
         <MangalDoshResult data={resultData} />
       ) : (
-        <MangalDoshForm
-          onSubmit={handleSubmit}
-          isLoading={isLoading}
-          errorMsg={errorMsg}
-        />
+        <>
+          <div className="p-4 pt-6">
+            <Banner
+              title={t("tools.mangalDoshPage.title")}
+              description={t("tools.mangalDosh.whatIsDesc")}
+              bgImage={BannerImage}
+              rightImage={RightImage}
+            />
+          </div>
+          <MangalDoshForm
+            onSubmit={handleSubmit}
+            isLoading={isLoading}
+            errorMsg={errorMsg}
+          />
+        </>
       )}
     </div>
   );

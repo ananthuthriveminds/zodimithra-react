@@ -1,8 +1,6 @@
 
-import { useTranslation } from "react-i18next";
 
 const Banner = ({ title, description, bgImage, rightImage }: any) => {
-  const { t } = useTranslation();
 
   return (
     <div

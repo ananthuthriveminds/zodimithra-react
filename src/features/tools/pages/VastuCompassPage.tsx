@@ -17,6 +17,9 @@ import VastuDirectionGuide from "../components/vastu-compass/VastuDirectionGuide
 import VastuTipCard from "../components/vastu-compass/VastuTipCard";
 import { useNativeApp } from "@/context/NativeAppContext";
 import { Trans, useTranslation } from "react-i18next";
+import BannerImage from "@/assets/tools/bg-banner.jpg";
+import RightImage from "@/assets/tools/mangal-dosh.png";
+import Banner from '@/features/well-being/components/Banner';
 
 export default function VastuCompassPage() {
   const { t } = useTranslation();
@@ -71,9 +74,14 @@ export default function VastuCompassPage() {
         showBackButton
       />
 
-      <main className={`px-4 flex-1 font-body mt-2 ${isNativeApp ? "pt-22" : "pt-20"}`}>
+      <main className={`px-4 flex-1 font-body mt-6 ${isNativeApp ? "pt-22" : "pt-20"}`}>
         {/* <VastuCompassBanner /> */}
 
+        <Banner
+            title={t('tools.vastuCompassBanner.title')}
+            bgImage={BannerImage}
+            rightImage={RightImage}
+        />
         <VastuRoomCategories
           roomsConfig={roomsConfig}
           selectedRoomId={selectedRoomId}

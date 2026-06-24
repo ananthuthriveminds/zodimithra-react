@@ -7,6 +7,9 @@ import gemstoneImg from '@/assets/profile/gemstone.png';
 import GemstoneFinderForm from '../components/gemstone-finder/GemstoneFinderForm';
 import { Search } from 'lucide-react';
 import { toast } from 'react-toastify';
+import BannerImage from "@/assets/tools/bg-banner.jpg";
+import RightImage from "@/assets/tools/lovestone.png";
+import Banner from '@/features/well-being/components/Banner';
 
 export default function GemstoneFinderPage() {
     const { t } = useTranslation();
@@ -60,7 +63,13 @@ export default function GemstoneFinderPage() {
                     </button>
                 }
             />
-
+            <div className='p-4'>
+                <Banner
+                    title={t('tools.toolsPage.tools.gemstoneFinder')}
+                    bgImage={BannerImage}
+                    rightImage={RightImage}
+                />
+            </div>
             <div className="px-4 flex font-body flex-col items-center gap-6 flex-1">
                 <GemstoneFinderForm
                     dateOfBirth={dateOfBirth}

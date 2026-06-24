@@ -12,6 +12,9 @@ import { useTranslation } from 'react-i18next';
 import TimePicker from '@/components/common/TimePicker';
 import AppBar from "@/features/shared/components/AppBar";
 import CalendarBg from "@/assets/love-calculator/lovecalculatorback.png";
+import BannerImage from "@/assets/tools/bg-banner.jpg";
+import RightImage from "@/assets/tools/baby-name.png";
+import Banner from '@/features/well-being/components/Banner';
 
 const NAKSHATRA_TO_RASHI = [
     'Mesh', 'Mesh', 'Vrishabh', 'Vrishabh', 'Mithun', 'Mithun', 'Mithun',
@@ -125,6 +128,11 @@ export default function BabyNameFinderPage() {
             />
 
             <div className="px-5 mt-4 flex font-body flex-col gap-4">
+                <Banner
+                    title={t('tools.babyNameFinder.title')}
+                    bgImage={BannerImage}
+                    rightImage={RightImage}
+                />
                 <div className="flex flex-col gap-5">
 
                     {/* Parent Details */}

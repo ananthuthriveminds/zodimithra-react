@@ -12,7 +12,7 @@ export default function VastuRoomCategories({ roomsConfig, selectedRoomId, onSel
     const { t } = useTranslation();
 
     return (
-        <div className="flex gap-2 overflow-x-auto scrollbar-hide mb-8 pb-1" style={{ scrollbarWidth: "none" }}>
+        <div className="flex gap-2 overflow-x-auto scrollbar-hide mb-8 pb-1 pt-6" style={{ scrollbarWidth: "none" }}>
             {Object.values(roomsConfig).map((room) => {
                 const isSelected = selectedRoomId === room.id;
                 const label = t(`tools.vastuRooms.${room.id}`, { defaultValue: room.label });

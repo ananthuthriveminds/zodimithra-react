@@ -74,14 +74,14 @@ export default function MangalDoshForm({
       )}
 
       {/* Info card */}
-      <div className=" rounded-[22px] mx-4 px-5 py-4 bg-linear-to-r from-[#D1197E] to-[#2D126B]">
+      {/* <div className=" rounded-[22px] mx-4 px-5 py-4 bg-linear-to-r from-[#D1197E] to-[#2D126B]">
         <p className="text-sm pb-2 text-center font-semibold text-white">
           {t("tools.mangalDosh.whatIsTitle")}
         </p>
         <p className="text-xs text-center text-white leading-relaxed">
           {t("tools.mangalDosh.whatIsDesc")}
         </p>
-      </div>
+      </div> */}
       
       <FormCard>
         <FormDatePicker

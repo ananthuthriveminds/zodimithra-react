@@ -4,6 +4,7 @@ import ChatMessageList from '../components/chat/ChatMessageList';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useGetConversationsQuery } from '@/store/chat/api/chat-api';
 import { useNativeApp } from '@/context/NativeAppContext';
+import ChatBg from '@/assets/common/chat-bg.jpg';
 
 export default function ChatRoomPage() {
     useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -26,13 +27,20 @@ export default function ChatRoomPage() {
     if (!conversationId) return null;
 
     return (
-        <div className="flex flex-col bg-[#F5ECE4] h-[100dvh] overflow-hidden" style={{ paddingTop: isNativeApp ? statusBarHeight + 55 : 70 }}>
+        <div className='min-h-[92.5vh] pt-20'
+            style={{
+                    backgroundImage: `url(${ChatBg})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    backgroundRepeat: "no-repeat",
+                    // height: "100vh",
+                }}>
             <ChatRoomHeader
                 name={chatDetails?.other_user.name ?? ""}
                 subtitle="Astrology Consultation"
                 isOnline={false} // Status can be added later via presence
             />
-            <main className="flex-1 overflow-hidden">
+            <main className="flex-1">
                 <ChatMessageList conversationId={conversationId} />
             </main>
         </div>

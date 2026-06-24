@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Infinity as InfinityIcon, Search } from 'lucide-react';
+import infinityIcon from '@/assets/tools/connection.png';
 import { useGetVedikaKundliMatchMutation } from '@/store/tools/api/tools-api';
 import KundliMatchResult from '../components/kundli-match/KundliMatchResult';
 import PartnerInputCard from '../components/kundli-match/PartnerInputCard';
@@ -147,12 +147,7 @@ export default function KundliMatchPage() {
                 />
 
                 <div className="flex justify-center items-center">
-                    <button
-                        disabled={isLoading}
-                        className={`w-10 h-10 rounded-full bg-[#2A0B07] flex items-center justify-center text-white shadow-sm transition-transform active:scale-95 disabled:opacity-80 ${isLoading ? 'animate-spin' : ''}`}
-                    >
-                        <InfinityIcon size={20} strokeWidth={2} className="text-[#EBB863]" />
-                    </button>
+                    <img src={infinityIcon} alt="Infinity" className='w-10 h-10' />
                 </div>
 
                 <PartnerInputCard
@@ -165,7 +160,7 @@ export default function KundliMatchPage() {
                 <button
                     onClick={handleMatch}
                     disabled={isLoading || !isFormComplete}
-                    className={`mt-6 w-full h-[52px]  rounded-xl bg-[#2A0B07] text-white font-medium text-xs shadow-lg tracking-wider flex items-center justify-center transition-all active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none`}
+                    className={`mt-6 w-full h-13  rounded-xl bg-[#2D126B] text-white font-medium text-xs shadow-lg tracking-wider flex items-center justify-center transition-all active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none`}
                 >
                     {isLoading ? (
                         <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

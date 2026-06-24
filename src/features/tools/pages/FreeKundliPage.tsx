@@ -16,6 +16,10 @@ import PlanetaryPositionsCard from '../components/free-kundli/PlanetaryPositions
 import { useNativeApp } from '@/context/NativeAppContext';
 import AppBar from '@/features/shared/components/AppBar';
 import loveCalcBg from '@/assets/love-calculator/lovecalculatorback.png';
+import BannerImage from "@/assets/tools/bg-banner.jpg";
+import RightImage from "@/assets/tools/kundli-image.png";
+import Banner from '@/features/well-being/components/Banner';
+
 export default function FreeKundliPage() {
     useEffect(() => { window.scrollTo(0, 0); }, []);
     const navigate = useNavigate();
@@ -107,6 +111,11 @@ export default function FreeKundliPage() {
             />
 
             <div className="px-5 flex flex-col gap-2">
+                <Banner
+                    title={'Free Kundli'}
+                    bgImage={BannerImage}
+                    rightImage={RightImage}
+                />
                 <PlanetaryPositionsCard
                     datetime={birthDateStr}
                     latitude={latitude}

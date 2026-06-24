@@ -16,6 +16,10 @@ import loveCalcBg from '@/assets/love-calculator/lovecalculatorback.png';
 import { Search } from 'lucide-react';
 import AppBar from '@/features/shared/components/AppBar';
 import { useNavigate } from 'react-router-dom';
+import BannerImage from "@/assets/tools/bg-banner.jpg";
+import RightImage from "@/assets/tools/panchang-image.png";
+import Banner from '@/features/well-being/components/Banner';
+
 export default function PanchangDetailsPage() {
     const { t, i18n } = useTranslation();
     const navigate = useNavigate();
@@ -104,6 +108,11 @@ export default function PanchangDetailsPage() {
             />
 
             <div className="px-5 mt-2 font-body flex flex-col">
+                <Banner
+                    title={t('tools.panchang.header.title')}
+                    bgImage={BannerImage}
+                    rightImage={RightImage}
+                />
                 <PanchangDateLocation
                     dateLabel={t('tools.panchang.page.today')}
                     dateMeta={dateMeta}

@@ -28,6 +28,7 @@ import { MEDIA_URL } from '@/config/api';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 import ProfileHeader from '../components/ProfileHeader';
+import LanguageModal from './LanguageModal';
 
 const languageOptions = [
     { code: 'en', label: 'English (US)' },
@@ -313,7 +314,7 @@ export default function ProfilePage() {
             )}
 
             {/* Language Picker Modal */}
-            {isLanguagePickerOpen && (
+            {/* {isLanguagePickerOpen && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
                     <div
                         className="absolute inset-0 bg-[#301F17]/40 backdrop-blur-sm"
@@ -364,7 +365,13 @@ export default function ProfilePage() {
                         </button>
                     </div>
                 </div>
-            )}
+            )} */}
+            
+        <LanguageModal
+            isOpen={isLanguagePickerOpen}
+            onClose={() => setIsLanguagePickerOpen(false)}
+            handleLanguageChange={handleLanguageChange}
+        />
         </div>
     );
 }

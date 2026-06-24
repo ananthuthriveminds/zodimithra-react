@@ -22,7 +22,7 @@ export default function TestimonialCard({ quote, author }: TestimonialCardProps)
       </div>
 
       {/* Quote */}
-      <p className="font-sans italic font-normal text-[11px] leading-[17.88px] text-[#6b6157] mb-3">
+      <p className="font-sans font-normal text-[11px] leading-[17.88px] text-[#6b6157] mb-3">
         "{quote}"
       </p>
 

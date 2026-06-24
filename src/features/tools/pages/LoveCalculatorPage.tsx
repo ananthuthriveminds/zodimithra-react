@@ -9,6 +9,9 @@ import { useTranslation } from 'react-i18next';
 import AppBar from '@/features/shared/components/AppBar';
 import loveCalcBg from '@/assets/love-calculator/lovecalculatorback.png';
 import infinityIcon from '@/assets/tools/connection.png';
+import Banner from '@/features/well-being/components/Banner';
+import BannerImage from "@/assets/tools/bg-banner.jpg";
+import RightImage from "@/assets/tools/love-calculator.png";
 interface LovePartnerData {
     name: string;
     gender: 'male' | 'female' | '';
@@ -69,7 +72,12 @@ export default function LoveCalculatorPage() {
                 onBack={() => navigate(-1)}
             />
 
-            <div className="px-3 flex font-body flex-col gap-4 relative">
+            <div className="px-3 pt-4 flex font-body flex-col gap-4 relative">
+                <Banner
+                    title={t('tools.loveCalculator.title')}
+                    bgImage={BannerImage}
+                    rightImage={RightImage}
+                />
                 <LovePartnerCard
                     title={t('tools.loveCalculator.partner1')}
                     data={partner1}

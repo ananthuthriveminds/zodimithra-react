@@ -80,7 +80,7 @@ export default function TimeInputField({
 
     const base =
         containerClassName ??
-        `flex items-center gap-2 h-12 px-5 rounded-xl border bg-[#ececec] focus-within:border-[#ECECEC] transition-colors ${hasError ? "border-red-400" : "border-[#ECECEC]"}`;
+        `flex items-center gap-2 h-10 px-5 rounded-xl border bg-[#ececec]/50 focus-within:border-[#ECECEC] transition-colors ${hasError ? "border-red-400" : "border-[#ECECEC]"}`;
 
     const inputClass =
         "min-w-0 flex-1 bg-transparent outline-none text-center text-sm text-[#2B1B12] placeholder:text-[#989898]";
